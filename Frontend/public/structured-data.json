@@ -4,9 +4,10 @@
   "name": "Central Public School",
   "alternateName": "CPS Kalyanpur",
   "description": "Central Public School, Kalyanpur offers CBSE curriculum, experienced teachers, modern facilities, and holistic student development.",
-  "url": "https://centralpublicschoolkalyanpur.in/",
-  "logo": "https://centralpublicschoolkalyanpur.in/logo.png",
-  "image": "https://centralpublicschoolkalyanpur.in/student-photo.jpg",
+  "@id": "https://www.centralpublicschoolkalyanpur.in/#school",
+  "url": "https://www.centralpublicschoolkalyanpur.in/",
+  "logo": "https://www.centralpublicschoolkalyanpur.in/logo.png",
+  "image": "https://www.centralpublicschoolkalyanpur.in/student-photo.jpg",
   "telephone": "+91-9801496128",
   "address": {
     "@type": "PostalAddress",

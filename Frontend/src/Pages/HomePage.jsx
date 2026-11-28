@@ -833,6 +833,9 @@ const HomePage = () => {
         {/* ===================== Footer ===================== */}
         <footer className="w-full py-6 text-center text-white mt-auto" style={{ background: 'var(--cps-ink)' }}>
           <p className="cps-display font-bold">Central Public School</p>
+          <address className="not-italic text-sm text-white/70 mt-1">
+            Kalyanpur, P.O. Kalyanpur, Samastipur, Bihar 848160
+          </address>
           <p className="text-sm text-white/70 mt-1">Nursery to Class 8 &middot; Admissions Open for 2026–27</p>
           <p className="text-xs text-white/50 mt-3">&copy; {new Date().getFullYear()} Central Public School. All rights reserved.</p>
         </footer>
