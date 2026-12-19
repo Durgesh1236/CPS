@@ -390,6 +390,13 @@ const HomePage = () => {
             font-family: 'Inter', system-ui, sans-serif;
             color: var(--cps-slate);
             overflow-x: hidden;
+            background:
+              radial-gradient(circle at 100% 8%, rgba(245,166,35,0.11), transparent 24rem),
+              radial-gradient(circle at 0% 38%, rgba(232,91,69,0.07), transparent 22rem),
+              var(--cps-cream);
+          }
+          .cps-home .w-full.mx-auto {
+            max-width: 1300px;
           }
           .cps-home .cps-display {
             font-family: 'Baloo 2', 'Inter', sans-serif;
@@ -408,8 +415,9 @@ const HomePage = () => {
 
           /* Admission banner */
           .cps-admission-banner {
-            background: linear-gradient(90deg, var(--cps-coral), var(--cps-marigold));
+            background: linear-gradient(90deg, #df4f3b 0%, var(--cps-coral) 55%, #e9a12f 100%);
             color: #fff;
+            box-shadow: 0 8px 30px rgba(232,91,69,0.14);
           }
           .cps-badge-pulse {
             animation: cps-pulse 2.2s ease-in-out infinite;
@@ -464,6 +472,22 @@ const HomePage = () => {
           /* Notebook-style divider */
           .cps-notebook-line {
             border-top: 2px dashed rgba(27,42,74,0.15);
+          }
+
+          /* Modern homepage surfaces */
+          .cps-home .rounded-2xl {
+            border-radius: 1.25rem;
+          }
+          .cps-home main,
+          .cps-home section {
+            scrollbar-width: thin;
+          }
+          .cps-home img {
+            background: #e9edf3;
+          }
+          .cps-home a,
+          .cps-home button {
+            -webkit-tap-highlight-color: transparent;
           }
 
           /* Academic path connector */
@@ -591,6 +615,40 @@ const HomePage = () => {
             flex-shrink: 0;
           }
 
+          @media (max-width: 639px) {
+            .cps-admission-banner .flex {
+              gap: 8px;
+            }
+            .cps-admission-banner p {
+              width: 100%;
+              font-size: 12px;
+            }
+            .cps-admission-banner a {
+              min-height: 36px;
+              display: inline-flex;
+              align-items: center;
+            }
+            .cps-home .cps-chat-fab,
+            .cps-whatsapp-fab {
+              bottom: 12px;
+            }
+            .cps-chat-fab {
+              left: 12px;
+            }
+            .cps-whatsapp-fab {
+              right: 12px;
+            }
+            .cps-chat-panel {
+              left: 10px;
+              bottom: 76px;
+              width: calc(100vw - 20px);
+              max-height: 68vh;
+            }
+            .cps-home [class*="grid-cols-2"] {
+              gap: 10px;
+            }
+          }
+
           @media (prefers-reduced-motion: reduce) {
             .cps-reveal, .cps-doodle, .cps-badge-pulse, .cps-whatsapp-ring, .cps-chat-panel {
               animation: none !important;
@@ -643,7 +701,7 @@ const HomePage = () => {
         <div className="relative w-full mx-auto mt-6 px-4">
           <div className="relative rounded-2xl overflow-hidden shadow-xl">
             <img
-              src={images[current]}
+              src={images[current] || assets.cps3}
               alt={`Central Public School campus ${current + 1}`}
               className="w-full h-[320px] sm:h-[420px] md:h-[520px] object-cover transition-all duration-700"
             />
@@ -672,7 +730,7 @@ const HomePage = () => {
           <div className="flex justify-center gap-2 py-3">
             {images.map((photo, idx) => (
               <button
-                key={photo.id}
+                key={`${photo}-${idx}`}
                 aria-label={`Show slide ${idx + 1}`}
                 onClick={() => setCurrent(idx)}
                 className={`h-2 rounded-full transition-all ${current === idx
@@ -799,8 +857,8 @@ const HomePage = () => {
           <Reveal className="relative rounded-2xl overflow-hidden shadow-lg">
             {celebrationImages.length > 0 ? (
               <img
-                src={images[current]}
-                alt={`School celebration ${current + 1}`}
+                src={celebrationImages[teacherCurrent] || assets.cps3}
+                alt={`School celebration ${teacherCurrent + 1}`}
                 className="w-full h-[460px] sm:h-[360px] md:h-[600px] object-cover transition-all duration-700"
                 onError={(event) => {
                   const failedImage = event.currentTarget.src;
@@ -818,7 +876,7 @@ const HomePage = () => {
               {celebrationImages.map((_, idx) => (
                 <span
                   key={idx}
-                  className={`h-2 w-2 rounded-full ${current === idx ? 'bg-[var(--cps-leaf)]' : 'bg-slate-200'}`}
+                  className={`h-2 w-2 rounded-full ${teacherCurrent === idx ? 'bg-[var(--cps-leaf)]' : 'bg-slate-200'}`}
                 />
               ))}
             </div>

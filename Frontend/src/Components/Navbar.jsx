@@ -5,16 +5,16 @@ import { useNavigate } from 'react-router-dom';
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 flex w-full items-center justify-between gap-3 bg-white px-3 py-3 shadow sm:px-5 sm:py-4 lg:px-8">
+     <nav className="fixed inset-x-0 top-0 z-50 flex h-16 w-full items-center justify-between gap-3 border-b border-slate-100 bg-white/95 px-3 py-2 shadow-[0_8px_30px_-20px_rgba(15,23,42,0.45)] backdrop-blur-xl sm:h-20 sm:px-5 lg:px-8">
       <button
         type="button"
         onClick={() => navigate("/")}
-        className="flex min-w-0 items-center text-left text-lg font-bold leading-tight text-gray-800 sm:text-2xl lg:text-3xl"
+         className="flex min-w-0 items-center text-left text-base font-extrabold leading-tight text-slate-900 sm:text-xl lg:text-2xl"
         aria-label="Central Public School home"
       >
-        <span className="text-blue-500">Central</span>
-        <span className="mx-1 text-yellow-500">Public</span>
-        <span>School</span>
+         <span className="mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1B2A4A] text-sm text-white shadow-md sm:h-11 sm:w-11">CPS</span>
+         <span className="hidden sm:inline"><span className="text-[#1B2A4A]">Central</span> <span className="text-[#F5A623]">Public</span> <span>School</span></span>
+         <span className="sm:hidden">CPS</span>
       </button>
       <div className="hidden shrink-0 items-center gap-3 md:flex lg:gap-4">
         <a href="/demo" className="rounded border border-blue-500 px-4 py-2 text-blue-700 transition hover:bg-blue-50">

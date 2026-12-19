@@ -248,7 +248,8 @@ export const UserProvider = ({ children }) => {
             setResults(data.students);
             return data.students;
         } catch (error) {
-            toast.error(error.response?.data?.message || 'Failed to search students');
+            // toast.error(error.response?.data?.message || 'Failed to search students');
+            console.error('Failed to search students', error);
             throw error;
         }
     }
@@ -263,7 +264,8 @@ export const UserProvider = ({ children }) => {
             setEditing([]);
             return student;
         } catch (error) {
-            toast.error(error.response?.data?.message || 'Failed to load student');
+            // toast.error(error.response?.data?.message || 'Failed to load student');
+            console.error('Failed to load student', error);
             throw error;
         }
     }
@@ -302,7 +304,8 @@ export const UserProvider = ({ children }) => {
                 return false;
             }
         } catch (error) {
-            toast.error(error.response?.data?.message || 'Failed to update student details');
+            // toast.error(error.response?.data?.message || 'Failed to update student details');
+            console.error('Failed to update student details', error);
             return false;
         } finally {
             setLoading(false);

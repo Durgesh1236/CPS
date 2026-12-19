@@ -16,10 +16,19 @@ const ContactUs = () => {
   };
 
   return (
-    <div className="flex items-center justify-center bg-gray-50 px-2 pb-5">
-      <div className="w-full max-w-5xl bg-white shadow-lg rounded p-8">
-        <h2 className="text-2xl font-bold mb-6 text-center text-blue-700">Contact Us</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
+    <div className="flex items-center justify-center bg-[#F7F3EA] px-4 py-10 sm:py-14">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-[0_20px_60px_-25px_rgba(27,42,74,0.35)] md:grid-cols-[0.75fr_1.25fr]">
+        <div className="bg-[#1B2A4A] p-6 text-white sm:p-8">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F5A623]">Admissions & enquiries</span>
+          <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Let's talk about your child's future</h2>
+          <p className="mt-3 text-sm leading-6 text-white/75">Send an enquiry and our school team will get back to you.</p>
+          <div className="mt-6 space-y-3 text-sm">
+            <p><strong className="text-[#F5A623]">Address:</strong> Kalyanpur, Samastipur, Bihar</p>
+            <p><strong className="text-[#F5A623]">Director:</strong> +91 9801496128</p>
+          </div>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-4 p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-[#1B2A4A] sm:text-2xl">Send us a message</h2>
           <div>
             <label className="block text-gray-700 mb-1" htmlFor="name">Name</label>
             <input

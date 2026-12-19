@@ -17,7 +17,7 @@ import { FaBookReader } from "react-icons/fa";
 import { IoMdTime } from "react-icons/io";
 import { LuBookOpenCheck } from "react-icons/lu";
 import { FaPersonCircleQuestion } from "react-icons/fa6";
-// import FestivalWish from '../Components/FestivalWish';
+import NewYearWish from '../Components/NewYearWish';
 import ganeshaImage from '../assets/ganeshbhagwan.jpg';
 
 const importantMessage = "Staff meeting scheduled for 28th August at 2:00 PM in the conference hall.";
@@ -55,13 +55,13 @@ const DevotionalBanner = () => (
 /* ─────────────────────────────────────────────────────────── */
 const TeacherHomePage = () => {
   const navigate = useNavigate();
-  const { user, getStudentCount } = UserData();
+  const { user, getStudentCount} = UserData();
   const [totalStudents, setTotalStudents] = React.useState(null);
   // const [activeTab, setActiveTab] = React.useState('home');
 
   const getGreeting = () => {
     const h = new Date().getHours();
-    console.log(h);
+    // console.log(h);
     if (h < 12 && h >= 6) return { text: 'Good Morning', emoji: '🌅' };
     if (h < 18 && h >= 12) return { text: 'Good Afternoon', emoji: '☀️' };
     return { text: 'Good Night', emoji: '🌙' };
@@ -147,7 +147,13 @@ const TeacherHomePage = () => {
         </div>
 
         {/* <FestivalWish className="mx-4 mt-4" /> */}
+        <div className="px-2 pt-2">
+          <NewYearWish />
+        </div>
         <DevotionalBanner className="mx-4 mt-4"/>
+        <div className="px-4 pt-4">
+          <TeacherAttendanceSummary compact />
+        </div>
         {/* ── STATS ROW (admin only) ── */}
         {isAdmin && (
           <div className="px-4 pt-4">
@@ -171,12 +177,13 @@ const TeacherHomePage = () => {
         )}
 
         {/* ── QUICK ACTIONS ── */}
+        {isAdminOrAcc &&
         <div className="mt-5 px-4">
           <div className="text-[11px] font-black text-gray-500 tracking-wide uppercase mb-3">Quick Actions</div>
           <div className="bg-white rounded-2xl p-3 shadow-sm border border-gray-100 flex justify-around">
             {[
               isAdminOrAcc && { icon: FaMoneyCheckAlt, label: 'Fees Submit', bg: 'from-emerald-500 to-emerald-700', shadow: 'rgba(16,185,129,0.35)', action: () => navigate('/student-fee-submit') },
-              { icon: FaClipboardList, label: 'Attendance', bg: 'from-indigo-500 to-indigo-700', shadow: 'rgba(99,102,241,0.35)', action: () => navigate('/student-attendence') },
+              { icon: FaClipboardList, label: 'Student Attendance', bg: 'from-indigo-500 to-indigo-700', shadow: 'rgba(99,102,241,0.35)', action: () => navigate('/student-attendence') },
               isAdminOrAcc && { icon: FaSearch, label: 'Search', bg: 'from-amber-500 to-amber-700', shadow: 'rgba(245,158,11,0.35)', action: () => navigate('/student-data') },
               isAdminOrAcc && { icon: IoMdTime, label: 'Timetable', bg: 'from-sky-500 to-sky-700', shadow: 'rgba(14,165,233,0.35)', action: () => navigate('/set-timetable') },
               isAdmin && { icon: FaUserTie, label: 'Add Teacher', bg: 'from-teal-500 to-teal-700', shadow: 'rgba(20,184,166,0.35)', action: () => navigate('/teacher-registration') },
@@ -193,6 +200,7 @@ const TeacherHomePage = () => {
             ))}
           </div>
         </div>
+         }
 
         {/* ── STUDENT DATA ── */}
         <div className="px-4">
@@ -200,7 +208,7 @@ const TeacherHomePage = () => {
           <div className="grid grid-cols-3 gap-2.5">
             {isAdminOrAcc && <MobileCard icon={FaMoneyCheckAlt} label="Fees Submit" bg="from-emerald-500 to-teal-700" delay={0} onClick={() => navigate('/student-fee-submit')} />}
             {isAdminOrAcc && <MobileCard icon={FaHistory} label="Fees History" bg="from-blue-500 to-indigo-700" delay={40} onClick={() => navigate('/student-fee-history')} />}
-            {isAdminOrAcc && <MobileCard icon={FaClipboardList} label="Attendance" bg="from-fuchsia-500 to-purple-700" delay={80} onClick={() => navigate('/take-student-attendence')} />}
+            <MobileCard icon={FaClipboardList} label="Student Attendance" bg="from-fuchsia-500 to-purple-700" delay={80} onClick={() => navigate('/take-student-attendence')} />
             {isAdminOrAcc && <MobileCard icon={FaUserGraduate} label="Student Data" bg="from-amber-500 to-yellow-700" delay={120} onClick={() => navigate('/student-data-input')} />}
             {isAdminOrAcc && <MobileCard icon={FaSearch} label="Search Student" bg="from-cyan-500 to-sky-700" delay={160} onClick={() => navigate('/student-data')} />}
             {isAdmin && <MobileCard icon={FaUserTie} label="Register" bg="from-lime-500 to-green-700" delay={200} onClick={() => navigate('/student-register')} />}
@@ -208,10 +216,10 @@ const TeacherHomePage = () => {
             {isAdminOrAcc && <MobileCard icon={FaHistory} label="Sale History" bg="from-rose-500 to-red-700" delay={280} onClick={() => navigate('/book-sale-history')} />}
             {isAdmin && <MobileCard icon={FaBook} label="Book Form" bg="from-violet-500 to-indigo-700" delay={320} onClick={() => navigate('/book-form')} />}
             {isAdminOrAcc && <MobileCard icon={GiRupee} label="Book Price" bg="from-orange-500 to-red-700" delay={360} onClick={() => navigate('/book-price')} />}
-            {isAdminOrAcc && <MobileCard icon={IoMdTime} label="Timetable" bg="from-teal-500 to-cyan-700" delay={400} onClick={() => navigate('/set-timetable')} />}
-            {isAdminOrAcc && <MobileCard icon={LuBookOpenCheck} label="Student Test" bg="from-slate-500 to-gray-700" delay={440} onClick={() => navigate('/set-student-test')}/>}
+            {<MobileCard icon={IoMdTime} label="Timetable" bg="from-teal-500 to-cyan-700" delay={400} onClick={() => navigate('/set-timetable')} />}
+            <MobileCard icon={LuBookOpenCheck} label="Student Test" bg="from-slate-500 to-gray-700" delay={440} onClick={() => navigate('/set-student-test')}/>
             {<MobileCard icon={FcBarChart} label="Results" bg="from-green-500 to-emerald-700" delay={480} onClick={() => navigate('/student-result-submission')} />}
-            {isAdminOrAcc && <MobileCard icon={FcBarChart} label="Test Results" bg="from-cyan-500 to-blue-700" delay={500} onClick={() => navigate('/student-test-results')} />}
+            {<MobileCard icon={FcBarChart} label="Test Results" bg="from-cyan-500 to-blue-700" delay={500} onClick={() => navigate('/student-test-results')} />}
             {<MobileCard icon={FaPersonCircleQuestion} label="Question Paper" bg="from-indigo-500 to-violet-700" delay={480} onClick={() => navigate('/set-student-question-paper')} />}
             {<MobileCard icon={FaBook} label="Question History" bg="from-red-500 to-orange-700" delay={480} onClick={() => navigate('/question-history')} />}
             {isAdminOrAcc && <MobileCard icon={FaImages} label="School Photos" bg="from-sky-500 to-blue-700" delay={520} onClick={() => navigate('/school-photo-upload')} />}
@@ -223,9 +231,9 @@ const TeacherHomePage = () => {
           <MobileSectionHeader emoji="👩‍🏫" title="Teacher Data" accentFrom="purple" />
           <div className="grid grid-cols-3 gap-2.5">
             <MobileCard icon={FaClipboardList} label="Attendance" bg="from-purple-500 to-violet-700" delay={0} onClick={() => navigate('/teacher-attendance')} />
-            {isAdminOrAcc && <MobileCard icon={MdOutlineManageHistory} label="History" bg="from-cyan-500 to-blue-700" delay={40} onClick={() => navigate('/teacher-attendance-history')} />}
+            <MobileCard icon={MdOutlineManageHistory} label="Attendance History" bg="from-cyan-500 to-blue-700" delay={40} onClick={() => navigate('/teacher-attendance-history')} />
             {isAdminOrAcc && <MobileCard icon={GiTeacher} label="Payment" bg="from-blue-600 to-cyan-700" delay={50} onClick={() => navigate('/teacher-payment')} />}
-            {isAdminOrAcc && <MobileCard icon={MdOutlineManageHistory} label="Pay History" bg="from-lime-600 to-emerald-700" delay={100} onClick={() => navigate('/spend-history')} />}
+            <MobileCard icon={MdOutlineManageHistory} label="Payment History" bg="from-lime-600 to-emerald-700" delay={100} onClick={() => navigate('/teacher-payment-history')} />
             {isAdmin && <MobileCard icon={FaUserTie} label="Reg Teacher" bg="from-amber-600 to-orange-700" delay={150} onClick={() => navigate('/teacher-registration')} />}
             {isAdmin && <MobileCard icon={FaUserTie} label="Teacher Data" bg="from-cyan-600 to-teal-700" delay={200} onClick={() => navigate('/teacher-data')} />}
               {<MobileCard icon={FaPersonCircleQuestion} label="Question Paper" bg="from-emerald-600 to-green-800" delay={480} onClick={() => navigate('/set-student-question-paper')} />}
@@ -288,7 +296,7 @@ const TeacherHomePage = () => {
 
           <section
             id="dashboard-overview"
-            className="relative mb-7 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 px-6 py-7 shadow-xl shadow-indigo-950/15 sm:px-8 sm:py-8"
+            className="relative mb-5 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 px-6 py-7 shadow-xl shadow-indigo-950/15 sm:px-8 sm:py-8"
           >
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-violet-400/15 blur-2xl" />
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 right-1/3 h-64 w-64 rounded-full bg-cyan-400/10 blur-2xl" />
@@ -334,10 +342,11 @@ const TeacherHomePage = () => {
             </div>
           </section>
 
-          <div className={`mb-7 grid gap-4 ${isAdmin ? 'lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)]' : ''}`}>
-            {/* <FestivalWish className="h-full" /> */}
+          <NewYearWish className="mb-2" />
+
+          <div className="mb-7 grid grid-cols-1 gap-4 lg:grid-cols-2">
             <DevotionalBanner className="h-full" />
-            {isAdmin && (
+            {isAdminOrAcc && (
               <article className="relative isolate flex min-h-40 items-center gap-5 overflow-hidden rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
                 <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-indigo-50" />
                 <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-600 text-white shadow-lg shadow-indigo-500/20">
@@ -638,6 +647,119 @@ const MobileSectionHeader = ({ emoji, title, accentFrom }) => (
   </div>
 );
 
+const TeacherAttendanceSummary = ({ compact = false }) => {
+  const { user, teacherAttendanceRecords, teacherAttendanceLoading, getTeacherAttendance } = UserData();
+  const [attendanceDays, setAttendanceDays] = React.useState([]);
+
+  React.useEffect(() => {
+    let mounted = true;
+    (async () => {
+      await getTeacherAttendance();
+      if (!mounted) return;
+    })();
+    return () => { mounted = false; };
+  }, []);
+
+  React.useEffect(() => {
+    const today = new Date();
+    today.setUTCHours(0, 0, 0, 0);
+
+    const days = [0, 1, 2].map((offset) => {
+      const date = new Date(today);
+      date.setUTCDate(date.getUTCDate() - offset);
+      const key = date.toISOString().slice(0, 10);
+      const record = teacherAttendanceRecords.find((item) => {
+        const recordDate = item.date ? new Date(item.date).toISOString().slice(0, 10) : '';
+        const recordTeacherId = typeof item.teacherId === 'object' ? item.teacherId?._id : item.teacherId;
+        const belongsToTeacher = !recordTeacherId || recordTeacherId === user?._id;
+        return recordDate === key && belongsToTeacher;
+      });
+
+      return {
+        key,
+        label: date.toLocaleDateString(undefined, {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          timeZone: 'UTC',
+        }),
+        status: record?.status || 'not-marked',
+      };
+    });
+
+    setAttendanceDays(days);
+  }, [teacherAttendanceRecords, user?._id]);
+
+  const statusStyles = {
+    present: 'bg-emerald-50 border-emerald-100 text-emerald-800',
+    absent: 'bg-rose-50 border-rose-100 text-rose-800',
+    late: 'bg-amber-50 border-amber-100 text-amber-800',
+    'not-marked': 'bg-slate-50 border-slate-100 text-slate-600',
+  };
+  const statusDots = {
+    present: 'bg-emerald-500',
+    absent: 'bg-rose-500',
+    late: 'bg-amber-500',
+    'not-marked': 'bg-slate-400',
+  };
+  const statusLabels = {
+    present: 'Present',
+    absent: 'Absent',
+    late: 'Late',
+    'not-marked': 'Not marked',
+  };
+
+  if (compact) {
+    return (
+      <article className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
+        <div className="mb-3 flex items-center justify-between">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Last 3 days</p>
+            <h2 className="mt-0.5 text-base font-black text-slate-900">Teacher attendance</h2>
+          </div>
+          <FaCheckCircle className="text-emerald-500" aria-hidden="true" />
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {attendanceDays.map((day) => (
+            <div key={day.key} className={`rounded-xl border px-2 py-3 text-center ${statusStyles[day.status]}`}>
+              <p className="text-[10px] font-bold">{day.label}</p>
+              <div className="mt-2 flex items-center justify-center gap-1.5">
+                <span className={`h-2 w-2 rounded-full ${statusDots[day.status]}`} />
+                <span className="text-xs font-black">{statusLabels[day.status]}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Last 3 days</p>
+          <h2 className="mt-1 text-lg font-black text-slate-900">Teacher attendance</h2>
+        </div>
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+          <FaCheckCircle aria-hidden="true" />
+        </div>
+      </div>
+      <div className="mt-5 space-y-2">
+        {attendanceDays.map((day) => (
+          <div key={day.key} className={`flex items-center justify-between rounded-xl border px-4 py-3 ${statusStyles[day.status]}`}>
+            <div className="flex items-center gap-3">
+              <span className={`h-2.5 w-2.5 rounded-full ${statusDots[day.status]}`} />
+              <span className="text-sm font-bold">{day.label}</span>
+            </div>
+            <span className="text-sm font-black">{teacherAttendanceLoading ? 'Loading...' : statusLabels[day.status]}</span>
+          </div>
+        ))}
+      </div>
+    </article>
+  );
+};
+
 const TeacherDashboardUpdates = () => {
   const [notifications, setNotifications] = React.useState([
     { id: 1, title: 'Staff meeting', message: 'Staff meeting today at 2:00 PM in the conference hall.', time: 'Today · 9:15 AM' },
@@ -647,11 +769,6 @@ const TeacherDashboardUpdates = () => {
   const [message, setMessage] = React.useState('');
   const [audience, setAudience] = React.useState('All students');
   const [status, setStatus] = React.useState('');
-  const today = new Date().toLocaleDateString(undefined, {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric'
-  });
 
   const addPreviewNotification = (event) => {
     event.preventDefault();
@@ -670,25 +787,7 @@ const TeacherDashboardUpdates = () => {
 
   return (
     <section aria-label="Today's updates" className="mb-7 grid gap-4 lg:grid-cols-3">
-      <article className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Today · {today}</p>
-            <h2 className="mt-1 text-lg font-black text-slate-900">Teacher attendance</h2>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-            <FaCheckCircle aria-hidden="true" />
-          </div>
-        </div>
-        <div className="mt-5 flex items-center gap-3 rounded-xl bg-emerald-50 px-4 py-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-          <div>
-            <p className="text-sm font-bold text-emerald-900">Present today</p>
-            <p className="mt-0.5 text-xs text-emerald-800/70">Sample status · not synced</p>
-          </div>
-        </div>
-        <p className="mt-3 text-xs leading-relaxed text-slate-500">This is a frontend preview; attendance is not recorded or submitted.</p>
-      </article>
+      <TeacherAttendanceSummary />
 
       <article id="dashboard-notifications" className="rounded-2xl border border-amber-100 bg-white p-5 shadow-sm">
         <div className="mb-4 flex items-center justify-between">

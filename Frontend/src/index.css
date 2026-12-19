@@ -74,11 +74,78 @@
 	50% { transform: scale(1.045); }
 }
 
+.new-year-wish {
+	isolation: isolate;
+}
+.new-year-title {
+	animation: new-year-title-enter 0.9s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+.new-year-badge {
+	animation: new-year-badge-float 3.2s ease-in-out infinite;
+}
+.new-year-glow {
+	animation: new-year-glow-pulse 4s ease-in-out infinite;
+}
+.new-year-glow-delayed {
+	animation: new-year-glow-pulse 5s ease-in-out 1s infinite;
+}
+.new-year-stars {
+	opacity: 0.7;
+	background-image:
+		radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1px, transparent 1.5px),
+		radial-gradient(circle, rgba(165, 243, 252, 0.85) 0 1px, transparent 1.5px);
+	background-size: 56px 56px, 83px 83px;
+	background-position: 12px 8px, 30px 22px;
+	animation: new-year-stars-twinkle 3.5s ease-in-out infinite;
+}
+.new-year-confetti {
+	position: absolute;
+	top: -12%;
+	width: 7px;
+	height: 14px;
+	border-radius: 2px;
+	animation: new-year-confetti-fall linear infinite;
+}
+.new-year-confetti-1 { background: #fde68a; }
+.new-year-confetti-2 { background: #67e8f9; }
+.new-year-confetti-3 { background: #f9a8d4; }
+.new-year-confetti-4 { background: #86efac; }
+.new-year-confetti-5 { background: #c4b5fd; }
+.new-year-confetti-6 { background: #fb923c; }
+
+@keyframes new-year-title-enter {
+	from { opacity: 0; transform: translateY(18px) scale(0.96); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes new-year-badge-float {
+	0%, 100% { transform: translateY(0) rotate(-2deg); }
+	50% { transform: translateY(-8px) rotate(3deg); }
+}
+@keyframes new-year-glow-pulse {
+	0%, 100% { opacity: 0.45; transform: scale(0.92); }
+	50% { opacity: 0.9; transform: scale(1.08); }
+}
+@keyframes new-year-stars-twinkle {
+	0%, 100% { opacity: 0.35; }
+	50% { opacity: 0.85; }
+}
+@keyframes new-year-confetti-fall {
+	0% { transform: translateY(-10%) rotate(0deg); opacity: 0; }
+	12% { opacity: 1; }
+	100% { transform: translateY(520%) rotate(540deg); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.festival-sun,
 	.festival-water-line,
 	.devotional-card,
-	.devotional-photo {
+	.devotional-photo,
+	.new-year-title,
+	.new-year-badge,
+	.new-year-glow,
+	.new-year-glow-delayed,
+	.new-year-stars,
+	.new-year-confetti {
 		animation: none;
 	}
 	.devotional-card {

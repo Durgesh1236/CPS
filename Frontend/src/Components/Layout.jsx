@@ -5,7 +5,7 @@ const Layout = ({ children }) => {
     <div className="flex h-dvh flex-col overflow-hidden">
       <Navbar />
       <div className="flex min-h-0 flex-1 pt-16 lg:pt-20">
-        <main className="min-h-0 flex-1 overflow-y-auto p-2">
+        <main className="min-h-0 flex-1 overflow-y-auto">
           {children}
         </main>
       </div>

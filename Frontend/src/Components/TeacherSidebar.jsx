@@ -17,23 +17,24 @@ const TeacherSidebar = ({ onClose }) => {
       id: 'student-data',
       title: 'Student Data',
       icon: FaUserGraduate,
-      visible: isAdminOrAcc,
+      visible: true,
       links: [
-        ['Fees Submit', '/student-fee-submit'], ['Fees History', '/student-fee-history'],
-        ['Attendance', '/take-student-attendence'], ['Student Data Input', '/student-data-input'],
-        ['Search Student', '/student-data'],
-        ['Book Sale', '/book-sale-data'], ['Book Sale History', '/book-sale-history'],
+        ['Fees Submit', '/student-fee-submit', isAdminOrAcc], ['Fees History', '/student-fee-history', isAdminOrAcc],
+        ['Student Attendance', '/take-student-attendence'], ['Student Data Input', '/student-data-input', isAdminOrAcc],
+        ['Search Student', '/student-data', isAdminOrAcc],
+        ['Book Sale', '/book-sale-data', isAdminOrAcc], ['Book Sale History', '/book-sale-history', isAdminOrAcc],
         ['Book Price Form', '/book-form', isAdmin], ['Book Price', '/book-price'],
-        ['Timetable', '/set-timetable'], ['Student Test', '/set-student-test'],
+        ['Timetable', '/set-timetable', isAdminOrAcc], ['Student Test', '/set-student-test'],
         ['Student Results', '/student-result-submission'], ['Test Results', '/student-test-results'],
-        ['Question View', '/question-history'], ['School Photos', '/school-photo-upload']
+        ['Question Paper', '/set-student-question-paper'], ['Question View', '/question-history'],
+        ['School Photos', '/school-photo-upload', isAdminOrAcc]
       ]
     },
     {
       id: 'teacher-data',
       title: 'Teacher Data',
       icon: GiTeacher,
-      visible: isAdminOrAcc,
+      visible: true,
       links: [
         ['Teacher Attendance', '/teacher-attendance'],
         ['Attendance History', '/teacher-attendance-history'],
