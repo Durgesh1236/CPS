@@ -230,7 +230,7 @@ const TeacherHomePage = () => {
         <div className="px-4">
           <MobileSectionHeader emoji="👩‍🏫" title="Teacher Data" accentFrom="purple" />
           <div className="grid grid-cols-3 gap-2.5">
-            <MobileCard icon={FaClipboardList} label="Attendance" bg="from-purple-500 to-violet-700" delay={0} onClick={() => navigate('/teacher-attendance')} />
+            <MobileCard icon={FaClipboardList} label="Teacher Attendance" bg="from-purple-500 to-violet-700" delay={0} onClick={() => navigate('/teacher-attendance')} />
             <MobileCard icon={MdOutlineManageHistory} label="Attendance History" bg="from-cyan-500 to-blue-700" delay={40} onClick={() => navigate('/teacher-attendance-history')} />
             {isAdminOrAcc && <MobileCard icon={GiTeacher} label="Payment" bg="from-blue-600 to-cyan-700" delay={50} onClick={() => navigate('/teacher-payment')} />}
             <MobileCard icon={MdOutlineManageHistory} label="Payment History" bg="from-lime-600 to-emerald-700" delay={100} onClick={() => navigate('/teacher-payment-history')} />
