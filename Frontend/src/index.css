@@ -135,6 +135,29 @@
 	100% { transform: translateY(520%) rotate(540deg); opacity: 0; }
 }
 
+.christmas-mobile-background {
+	position: relative;
+	isolation: isolate;
+}
+.christmas-mobile-background::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 20;
+	pointer-events: none;
+	opacity: 0.85;
+	background-image:
+		radial-gradient(8px 8px at 20px 30px, rgba(255, 255, 255, 0.98) 98%, transparent),
+		radial-gradient(6px 6px at 80px 110px, rgba(255, 255, 255, 0.9) 98%, transparent),
+		radial-gradient(11px 11px at 140px 70px, rgba(255, 255, 255, 0.95) 98%, transparent);
+	background-size: 180px 180px, 220px 220px, 280px 280px;
+	animation: christmas-background-snow 8s linear infinite;
+}
+@keyframes christmas-background-snow {
+	from { background-position: 0 0, 0 0, 0 0; }
+	to { background-position: 0 180px, 0 220px, 0 280px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.festival-sun,
 	.festival-water-line,
@@ -145,10 +168,10 @@
 	.new-year-glow,
 	.new-year-glow-delayed,
 	.new-year-stars,
-	.new-year-confetti {
-		animation: none;
-	}
 	.devotional-card {
 		transition: none;
+	}
+	.christmas-mobile-background::after {
+		animation: none;
 	}
 }

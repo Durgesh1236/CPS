@@ -19,6 +19,7 @@ import { LuBookOpenCheck } from "react-icons/lu";
 import { FaPersonCircleQuestion } from "react-icons/fa6";
 import NewYearWish from '../Components/NewYearWish';
 import ganeshaImage from '../assets/ganeshbhagwan.jpg';
+import schoolChristmasImage from '../assets/school christmas.gif';
 
 const importantMessage = "Staff meeting scheduled for 28th August at 2:00 PM in the conference hall.";
 const devotionalImages = [
@@ -89,12 +90,20 @@ const TeacherHomePage = () => {
   return (
     <TeacherLayout>
       {/* MOBILE  (< md)*/}
-      <div className="md:hidden min-h-screen bg-[#f0f0f7] font-sans pb-20">
+      <div
+        className="christmas-mobile-background md:hidden min-h-screen font-sans pb-20"
+        style={{
+          backgroundImage: `linear-gradient(rgba(232, 244, 248, 0.32), rgba(250, 247, 238, 0.4)), url(${schoolChristmasImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundAttachment: 'fixed',
+        }}
+      >
 
         {/* ── HEADER ── */}
-        <div className="bg-gradient-to-br from-[#1a0533] via-[#2d1b69] to-[#1e3a5f] pt-16 pb-6 px-5 relative overflow-hidden">
-          <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-purple-500/20 pointer-events-none" />
-          <div className="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-blue-500/20 pointer-events-none" />
+        <div className="bg-gradient-to-br from-[#082f49] via-[#123b52] to-[#7f1d1d] pt-16 pb-6 px-5 relative overflow-hidden">
+          <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-red-300/20 pointer-events-none" />
+          <div className="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-amber-300/20 pointer-events-none" />
 
           <div className="flex items-center justify-between mb-4 relative z-10">
             <div className="flex-1 min-w-0">
@@ -121,10 +130,10 @@ const TeacherHomePage = () => {
                 <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-rose-500 border border-[#1a0533]" />
               </button>
               <div
-                className="relative w-11 h-11 cursor-pointer shrink-0 rounded-full p-0.5 bg-gradient-to-tr from-indigo-400 via-pink-400 to-amber-300"
+                className="relative w-11 h-11 cursor-pointer shrink-0 rounded-full p-0.5 bg-gradient-to-tr from-emerald-300 via-amber-300 to-red-400"
                 onClick={() => navigate('/teacher-profile')}
               >
-                <div className="absolute inset-0.5 rounded-full bg-indigo-950 flex items-center justify-center">
+                <div className="absolute inset-0.5 rounded-full bg-[#082f49] flex items-center justify-center">
                   {user.thumbnails ? (
                     <img src={user.thumbnails.url} alt="" className="w-9 h-9 rounded-full object-cover" />
                   ) : (
@@ -140,28 +149,33 @@ const TeacherHomePage = () => {
           <div className="relative z-10">
             <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/50 text-sm pointer-events-none" />
             <input
-              className="w-full py-3 pl-10 pr-3 rounded-xl border border-white/20 bg-white/10 text-white text-sm outline-none placeholder:text-white/40 focus:bg-white/20 transition-colors"
+              className="w-full py-3 pl-10 pr-3 rounded-xl border border-white/25 bg-white/10 text-white text-sm outline-none placeholder:text-white/50 focus:border-amber-300/70 focus:bg-white/20 transition-colors"
               placeholder="Search modules..."
             />
               </div>
         </div>
 
-        {/* <FestivalWish className="mx-4 mt-4" /> */}
-        <div className="px-2 pt-2">
-          <NewYearWish />
+        <div className="mx-2 mt-4 overflow-hidden rounded-2xl border border-amber-200/80 bg-gradient-to-r from-[#123b52] via-[#1f5a50] to-[#8f2424] p-4 text-white shadow-lg shadow-slate-900/10">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/10 text-3xl">🎄</div>
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-200">Central Public School</p>
+              <h2 className="mt-1 text-xl font-black tracking-tight">Merry Christmas!</h2>
+              <p className="mt-1 text-xs text-white/80">Wishing our school family joy and peace.</p>
+            </div>
+          </div>
         </div>
-        <DevotionalBanner className="mx-4 mt-4"/>
-        <div className="px-4 pt-4">
+        <div className="px-2 pt-4">
           <TeacherAttendanceSummary compact />
         </div>
         {/* ── STATS ROW (admin only) ── */}
         {isAdmin && (
-          <div className="px-4 pt-4">
+          <div className="px-2 pt-4">
             <div className="flex gap-2.5">
               {[
-                { icon: FaUserGraduate, from: 'from-indigo-600', to: 'to-indigo-800', value: totalStudents ?? '—', label: 'Students' },
-                { icon: FaMoneyCheckAlt, from: 'from-emerald-600', to: 'to-emerald-800', value: '₹1.4L', label: 'Collected' },
-                { icon: FaClipboardList, from: 'from-amber-500', to: 'to-red-600', value: '91%', label: 'Attend.' },
+                { icon: FaUserGraduate, from: 'from-[#123b52]', to: 'to-[#082f49]', value: totalStudents ?? '—', label: 'Students' },
+                { icon: FaMoneyCheckAlt, from: 'from-emerald-600', to: 'to-[#1f5a50]', value: '₹1.4L', label: 'Collected' },
+                { icon: FaClipboardList, from: 'from-amber-500', to: 'to-[#8f2424]', value: '91%', label: 'Attend.' },
               ].map(({ icon: Icon, from, to, value, label }, i) => (
                 <div key={i} className={`flex-1 bg-gradient-to-br ${from} ${to} rounded-2xl py-3.5 px-3 relative overflow-hidden shadow-lg`}>
                   <div className="absolute -right-3 -bottom-3 w-12 h-12 rounded-full bg-white/10" />
@@ -640,10 +654,10 @@ const TeacherHelpAssistant = () => {
 ───────────────────────────────────────── */
 
 const MobileSectionHeader = ({ emoji, title, accentFrom }) => (
-  <div className="flex items-center gap-2 mt-7 mb-3 pl-0.5">
-    <span className="text-xl">{emoji}</span>
-    <span className="text-base font-black text-indigo-950 tracking-tight">{title}</span>
-    <div className={`flex-1 h-0.5 rounded-full bg-gradient-to-r from-${accentFrom}-400/30 to-transparent`} />
+  <div className="flex items-center gap-2 mt-7 mb-3 rounded-xl border border-white/70 bg-white/75 px-3 py-2 shadow-sm backdrop-blur-md">
+    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#123b52] to-[#8f2424] text-base shadow-sm">{emoji}</span>
+    <span className="text-base font-black text-[#123b52] tracking-tight">{title}</span>
+    <div className="ml-auto h-1 w-12 rounded-full bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500" />
   </div>
 );
 
@@ -866,15 +880,15 @@ const TeacherDashboardUpdates = () => {
 
 const MobileCard = ({ icon: Icon, label, bg, onClick, delay = 0, badge }) => (
   <div
-    className={`bg-gradient-to-br ${bg} rounded-2xl p-3.5 flex flex-col items-start gap-2.5 cursor-pointer relative overflow-hidden active:opacity-80 active:scale-95 transition-all`}
+    className="rounded-2xl border border-white/80 bg-white/90 p-3.5 flex flex-col items-start gap-2.5 cursor-pointer relative overflow-hidden shadow-[0_8px_24px_-12px_rgba(15,61,74,0.35)] backdrop-blur-md active:opacity-90 active:scale-95 transition-all"
     style={{ animationDelay: `${delay}ms` }}
     onClick={onClick}
   >
-    <div className="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 pointer-events-none" />
-    <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
-      <Icon className="text-white text-xl" />
+    <div className="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-amber-100/60 pointer-events-none" />
+    <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${bg} flex items-center justify-center shadow-md`}>
+      <Icon className="text-white text-lg" />
     </div>
-    <div className="text-xs font-extrabold text-white leading-tight break-words">{label}</div>
+    <div className="text-xs font-extrabold text-[#123b52] leading-tight break-words">{label}</div>
     {badge && (
       <div className="absolute top-2 right-2 bg-rose-500 text-white text-[8px] font-black py-0.5 px-1.5 rounded-full">
         {badge}
