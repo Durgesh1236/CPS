@@ -21,7 +21,7 @@ const TeacherLayout = ({ children }) => {
         </main>
       </div>
       <div className="md:hidden">
-      <div className="fixed bottom-0 left-0 right-0 h-16 bg-gradient-to-r from-[#082f49] via-[#123b52] to-[#7f1d1d] border-t border-amber-200/30 flex z-50">
+      <div className="fixed bottom-0 left-0 right-0 z-50 flex h-16 border-t border-sky-200/20 bg-gradient-to-r from-[#06143d] via-[#092b68] to-[#123b7a] shadow-[0_-8px_24px_-16px_rgba(2,12,40,0.8)]">
           {[
             { id: 'home', emoji: '🏠', label: 'Home', action: () => navigate('/teacher-home') },
             { id: 'students', emoji: '🎓', label: 'Students', action: () => navigate('/student-data') },
@@ -33,10 +33,10 @@ const TeacherLayout = ({ children }) => {
               className="flex-1 flex flex-col items-center justify-center gap-0.5 cursor-pointer active:opacity-60"
               onClick={() => { setActiveTab(tab.id); tab.action?.(); }}
             >
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-xl transition-all duration-200 ${activeTab === tab.id ? 'bg-gradient-to-br from-emerald-500 to-amber-500 shadow-lg shadow-amber-300/40' : ''}`}>
+              <div className={`flex h-9 w-9 items-center justify-center rounded-xl text-xl transition-all duration-200 ${activeTab === tab.id ? 'bg-gradient-to-br from-sky-300 to-blue-500 shadow-lg shadow-sky-300/25' : ''}`}>
                 {tab.emoji}
               </div>
-              <span className={`text-[10px] font-extrabold transition-colors ${activeTab === tab.id ? 'text-indigo-300' : 'text-white/40'}`}>
+              <span className={`text-[10px] font-extrabold transition-colors ${activeTab === tab.id ? 'text-sky-100' : 'text-white/55'}`}>
                 {tab.label}
               </span>
             </div>

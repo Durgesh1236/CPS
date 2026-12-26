@@ -1,48 +1,34 @@
 import { useId } from 'react';
+import newYearImage from '../assets/Happy New year.gif';
 
 const NewYearWish = ({ className = '' }) => {
   const titleId = useId();
-  const newYear = new Date().getFullYear() + 1;
+  const today = new Date();
+  const newYear = today.getMonth() === 11 ? today.getFullYear() + 1 : today.getFullYear();
 
   return (
     <section
       aria-labelledby={titleId}
-      className={`new-year-wish relative isolate min-h-44 overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-br from-[#070b38] via-[#25105f] to-[#9d174d] p-2 text-white shadow-xl shadow-indigo-950/25 sm:p-4 ${className}`}
+      className={`new-year-wish relative isolate flex min-h-56 items-end overflow-hidden rounded-3xl border border-amber-200/50 bg-gradient-to-br from-[#06143d] via-[#092b68] to-[#123b7a] p-4 text-white shadow-xl shadow-blue-950/30 md:min-h-40 md:items-center md:p-5 lg:p-6 ${className}`}
     >
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-        <div className="new-year-glow absolute -right-16 -top-20 h-64 w-64 rounded-full bg-fuchsia-400/30 blur-3xl" />
-        <div className="new-year-glow-delayed absolute bottom-[-7rem] left-[28%] h-52 w-52 rounded-full bg-cyan-300/20 blur-3xl" />
-        <div className="new-year-stars absolute inset-0" />
-        {Array.from({ length: 18 }, (_, index) => (
-          <span
-            key={index}
-            className={`new-year-confetti new-year-confetti-${(index % 6) + 1}`}
-            style={{
-              left: `${4 + ((index * 29) % 92)}%`,
-              animationDelay: `${(index % 9) * 0.24}s`,
-              animationDuration: `${4.2 + (index % 5) * 0.55}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="relative z-10 flex min-h-32 items-center justify-between pl-4 gap-5">
-        <div className="max-w-[72%]">
-          <p className="mb-2 text-[10px] font-black uppercase tracking-[0.24em] text-cyan-200 sm:text-xs">
-            A new chapter begins
-          </p>
-          <h2 id={titleId} className="new-year-title text-3xl font-black leading-none tracking-tight sm:text-5xl">
-            Happy New Year <span className="text-amber-300">{newYear}</span>
-          </h2>
-          <p className="mt-3 max-w-xl text-xs leading-relaxed text-indigo-50/90 sm:text-sm">
-            May the year ahead bring success, good health, happiness, and wonderful achievements for everyone.
-          </p>
-        </div>
-        <div aria-hidden="true" className="new-year-badge relative shrink-0">
-          <div className="flex h-24 w-24 items-center justify-center rounded-full border border-white/30 bg-white/10 text-5xl shadow-[0_0_35px_rgba(251,191,36,0.25)] backdrop-blur-md sm:h-32 sm:w-32 sm:text-6xl">
-            🎆
-          </div>
-        </div>
+      <img
+        src={newYearImage}
+        alt=""
+        aria-hidden="true"
+        className="new-year-art block md:hidden"
+      />
+      <div aria-hidden="true" className="new-year-art-overlay absolute inset-0 z-10 md:hidden" />
+      <div className="new-year-copy relative z-20 max-w-full md:max-w-[68%]">
+        <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-amber-200/30 bg-[#06143d]/55 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.16em] text-amber-200 backdrop-blur-sm md:text-xs md:tracking-[0.2em]">
+          <span aria-hidden="true">✦</span>
+          CPS New Year Celebration
+        </p>
+        <h2 id={titleId} className="new-year-title text-[1.65rem] font-black leading-tight tracking-tight drop-shadow-lg md:text-3xl lg:text-4xl">
+          Happy New Year <span className="text-amber-300">{newYear}!</span>
+        </h2>
+        <p className="mt-1.5 max-w-md text-xs leading-relaxed text-blue-50/95 md:mt-2 md:text-sm">
+          Wishing our school family a year filled with joy, growth, and success.
+        </p>
       </div>
     </section>
   );

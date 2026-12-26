@@ -19,7 +19,7 @@ import { LuBookOpenCheck } from "react-icons/lu";
 import { FaPersonCircleQuestion } from "react-icons/fa6";
 import NewYearWish from '../Components/NewYearWish';
 import ganeshaImage from '../assets/ganeshbhagwan.jpg';
-import schoolChristmasImage from '../assets/school christmas.gif';
+import happynewyear from '../assets/Happy New year.gif';
 
 const importantMessage = "Staff meeting scheduled for 28th August at 2:00 PM in the conference hall.";
 const devotionalImages = [
@@ -91,9 +91,9 @@ const TeacherHomePage = () => {
     <TeacherLayout>
       {/* MOBILE  (< md)*/}
       <div
-        className="christmas-mobile-background md:hidden min-h-screen font-sans pb-20"
+        className="new-year-mobile-background md:hidden min-h-screen font-sans pb-20"
         style={{
-          backgroundImage: `linear-gradient(rgba(232, 244, 248, 0.32), rgba(250, 247, 238, 0.4)), url(${schoolChristmasImage})`,
+          backgroundImage: `linear-gradient(rgba(6, 20, 61, 0.62), rgba(6, 20, 61, 0.82)), url(${happynewyear})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed',
@@ -101,9 +101,9 @@ const TeacherHomePage = () => {
       >
 
         {/* ── HEADER ── */}
-        <div className="bg-gradient-to-br from-[#082f49] via-[#123b52] to-[#7f1d1d] pt-16 pb-6 px-5 relative overflow-hidden">
-          <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-red-300/20 pointer-events-none" />
-          <div className="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-amber-300/20 pointer-events-none" />
+        <div className="bg-gradient-to-br from-[#06143d] via-[#092b68] to-[#123b7a] pt-16 pb-6 px-5 relative overflow-hidden border-b border-amber-200/30 shadow-lg shadow-blue-950/20">
+          <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-sky-300/15 pointer-events-none" />
+          <div className="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-amber-300/15 pointer-events-none" />
 
           <div className="flex items-center justify-between mb-4 relative z-10">
             <div className="flex-1 min-w-0">
@@ -130,7 +130,7 @@ const TeacherHomePage = () => {
                 <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-rose-500 border border-[#1a0533]" />
               </button>
               <div
-                className="relative w-11 h-11 cursor-pointer shrink-0 rounded-full p-0.5 bg-gradient-to-tr from-emerald-300 via-amber-300 to-red-400"
+                className="relative w-11 h-11 cursor-pointer shrink-0 rounded-full p-0.5 bg-gradient-to-tr from-sky-300 via-amber-300 to-blue-500"
                 onClick={() => navigate('/teacher-profile')}
               >
                 <div className="absolute inset-0.5 rounded-full bg-[#082f49] flex items-center justify-center">
@@ -155,16 +155,7 @@ const TeacherHomePage = () => {
               </div>
         </div>
 
-        <div className="mx-2 mt-4 overflow-hidden rounded-2xl border border-amber-200/80 bg-gradient-to-r from-[#123b52] via-[#1f5a50] to-[#8f2424] p-4 text-white shadow-lg shadow-slate-900/10">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/10 text-3xl">🎄</div>
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-200">Central Public School</p>
-              <h2 className="mt-1 text-xl font-black tracking-tight">Merry Christmas!</h2>
-              <p className="mt-1 text-xs text-white/80">Wishing our school family joy and peace.</p>
-            </div>
-          </div>
-        </div>
+        <NewYearWish className="mx-2 mt-4 min-h-56" />
         <div className="px-2 pt-4">
           <TeacherAttendanceSummary compact />
         </div>
@@ -356,7 +347,7 @@ const TeacherHomePage = () => {
             </div>
           </section>
 
-          <NewYearWish className="mb-2" />
+          <NewYearWish className="mb-2 h-40" />
 
           <div className="mb-7 grid grid-cols-1 gap-4 lg:grid-cols-2">
             <DevotionalBanner className="h-full" />
@@ -653,11 +644,11 @@ const TeacherHelpAssistant = () => {
    Sub-components
 ───────────────────────────────────────── */
 
-const MobileSectionHeader = ({ emoji, title, accentFrom }) => (
+const MobileSectionHeader = ({ emoji, title }) => (
   <div className="flex items-center gap-2 mt-7 mb-3 rounded-xl border border-white/70 bg-white/75 px-3 py-2 shadow-sm backdrop-blur-md">
-    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#123b52] to-[#8f2424] text-base shadow-sm">{emoji}</span>
+    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#092b68] to-[#123b7a] text-base shadow-sm">{emoji}</span>
     <span className="text-base font-black text-[#123b52] tracking-tight">{title}</span>
-    <div className="ml-auto h-1 w-12 rounded-full bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500" />
+    <div className="ml-auto h-1 w-12 rounded-full bg-gradient-to-r from-sky-500 via-blue-600 to-amber-400" />
   </div>
 );
 
