@@ -47,6 +47,14 @@ import TeacherProfileUpdateRequests from './TeacherPages/TeacherProfileUpdateReq
 const App = () => {
   const { isAuth, loading, user } = UserData();
   const { StudentAuth, studentLoading } = StudentData();
+  const staffRoute = (element, allowedRoles) => {
+    if (!isAuth) return <TeacherLoginPage />;
+    if (allowedRoles && !allowedRoles.includes(user?.role)) {
+      return <Navigate to="/teacher-home" replace />;
+    }
+    return element;
+  };
+
   return (
     <>
       <ToastContainer />
@@ -65,26 +73,26 @@ const App = () => {
             <Route path="/" element={<HomePage />} />
             <Route path='/login' element={<LoginPage />} />
             <Route path='/teacher-login' element={<TeacherLoginPage />} />
-            <Route path='/student-fee-submit' element={isAuth ? <FeeSubmitPage /> : <TeacherLoginPage />} />
-            <Route path='/student-fee-history' element={isAuth ? <StudentFeeHistory /> : <TeacherLoginPage />} />
+            <Route path='/student-fee-submit' element={staffRoute(<FeeSubmitPage />, ['admin', 'accountent'])} />
+            <Route path='/student-fee-history' element={staffRoute(<StudentFeeHistory />, ['admin', 'accountent'])} />
             <Route path='/teacher-home' element={isAuth ? <TeacherHomePage /> : <TeacherLoginPage />} />
-            <Route path='/teacher-registration' element={isAuth ? <TeacherRegistrationPage /> : <TeacherLoginPage />} />
+            <Route path='/teacher-registration' element={staffRoute(<TeacherRegistrationPage />, ['admin'])} />
             <Route path='/teacher-profile' element={isAuth ? <TeacherProfile /> : <TeacherLoginPage />}/>
-            <Route path='/teacher-profile-update-requests' element={isAuth && user?.role === 'admin' ? <TeacherProfileUpdateRequests /> : <TeacherLoginPage />}/>
-            <Route path='/teacher-data' element = {isAuth ? <TeacherData /> : <TeacherLoginPage/>}/>
-            <Route path='/total-spend' element={isAuth ? <Spend/> : <TeacherLoginPage/>}/>
-            <Route path='/spend-history' element={isAuth ? <SpendHistory/> : <TeacherLoginPage/>}/>
-            <Route path='/student-data-input' element={isAuth ? <StudentDataInput/> : <TeacherLoginPage/>}/>
-            <Route path='/student-data' element={isAuth ? <StudentDataSearch/> : <TeacherLoginPage/>}/> 
+            <Route path='/teacher-profile-update-requests' element={staffRoute(<TeacherProfileUpdateRequests />, ['admin'])}/>
+            <Route path='/teacher-data' element={staffRoute(<TeacherData />, ['admin'])}/>
+            <Route path='/total-spend' element={staffRoute(<Spend/>, ['admin', 'accountent'])}/>
+            <Route path='/spend-history' element={staffRoute(<SpendHistory/>, ['admin', 'accountent'])}/>
+            <Route path='/student-data-input' element={staffRoute(<StudentDataInput/>, ['admin', 'accountent'])}/>
+            <Route path='/student-data' element={staffRoute(<StudentDataSearch/>, ['admin', 'accountent'])}/>
             <Route path='/take-student-attendence' element={isAuth ? <TakeStudentAttendence/> : <TeacherLoginPage/>}/>
             <Route path='/teacher-payment' element={isAuth ? <TeacherPayment/> : <TeacherLoginPage/>}/>
             <Route path='/teacher-payment-history' element={isAuth ? <TeacherPaymentHistory/> : <TeacherLoginPage/>}/>
             {/* <Route path='/student-register' element={ isAuth ? <StudentRegister/> : <TeacherLoginPage/> }/> */}
-            <Route path='/book-sale-data' element={ isAuth ? <BookSaleSubmit/> : <TeacherLoginPage/> }/>
-            <Route path='/book-sale-history' element= {isAuth ? <BookSaleHistory/> : <TeacherLoginPage/> } />
-            <Route path='/book-form' element={isAuth ? <BookForm/> : <TeacherLoginPage/>}/>
+            <Route path='/book-sale-data' element={staffRoute(<BookSaleSubmit/>, ['admin', 'accountent'])}/>
+            <Route path='/book-sale-history' element={staffRoute(<BookSaleHistory/>, ['admin', 'accountent'])} />
+            <Route path='/book-form' element={staffRoute(<BookForm/>, ['admin'])}/>
             <Route path='/book-price' element={isAuth ? <BookPriceHistory/> : <TeacherLoginPage/>}/>
-            <Route path='/set-timetable' element={isAuth ? <SetStudentTimetable/> : <TeacherLoginPage/>}/>
+            <Route path='/set-timetable' element={staffRoute(<SetStudentTimetable/>, ['admin', 'accountent'])}/>
             <Route path='/teacher-attendance' element={isAuth ? <TeacherAttendence/> : <TeacherLoginPage/>}/>
             <Route path='/teacher-attendance-history' element={isAuth ? <TeacherAttendanceHistory/> : <TeacherLoginPage/>}/>
             <Route path='/student-result-submission' element={isAuth ? <StuResultSub/> : <TeacherLoginPage/>}/>
@@ -93,7 +101,7 @@ const App = () => {
             <Route path='/question-history' element={isAuth ? <StudentQuesHistory/> : <TeacherLoginPage/>}/>
             <Route path='/question-paper-history' element={isAuth ? <QuestionPaper/> : <TeacherLoginPage/>}/>
             <Route path='/student-test-results' element={isAuth ? <StudentTestResults/> : <TeacherLoginPage/>}/>
-            <Route path='/school-photo-upload' element={isAuth ? <SchoolPhotoUpload/> : <TeacherLoginPage/>}/>
+            <Route path='/school-photo-upload' element={staffRoute(<SchoolPhotoUpload/>, ['admin', 'accountent'])}/>
             {/* student routes */}
             <Route path='/student-home' element={StudentAuth ? <StudentHome/> : <LoginPage/>}/>
             <Route path='/student-profile' element={StudentAuth ? <StudentProfile/> : <LoginPage/>}/>
