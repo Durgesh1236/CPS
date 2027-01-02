@@ -17,9 +17,8 @@ import { FaBookReader } from "react-icons/fa";
 import { IoMdTime } from "react-icons/io";
 import { LuBookOpenCheck } from "react-icons/lu";
 import { FaPersonCircleQuestion } from "react-icons/fa6";
-import NewYearWish from '../Components/NewYearWish';
 import ganeshaImage from '../assets/ganeshbhagwan.jpg';
-import happynewyear from '../assets/Happy New year.gif';
+import MakarSankrantiWish from '../Components/MakarSankrantiWish';
 
 const importantMessage = "Staff meeting scheduled for 28th August at 2:00 PM in the conference hall.";
 const devotionalImages = [
@@ -91,14 +90,14 @@ const TeacherHomePage = () => {
     <TeacherLayout>
       {/* MOBILE  (< md)*/}
       <div
-        className="new-year-mobile-background md:hidden min-h-screen font-sans pb-20"
-        style={{
-          backgroundImage: `linear-gradient(rgba(6, 20, 61, 0.62), rgba(6, 20, 61, 0.82)), url(${happynewyear})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed',
-        }}
+        className="md:hidden min-h-screen bg-slate-250 font-sans pb-20"
       >
+        <div aria-hidden="true" className="home-kite-layer">
+          <span className="home-flying-kite home-kite-a"><span /></span>
+          <span className="home-flying-kite home-kite-b"><span /></span>
+          <span className="home-flying-kite home-kite-c"><span /></span>
+          <span className="home-flying-kite home-kite-d"><span /></span>
+        </div>
 
         {/* ── HEADER ── */}
         <div className="bg-gradient-to-br from-[#06143d] via-[#092b68] to-[#123b7a] pt-16 pb-6 px-5 relative overflow-hidden border-b border-amber-200/30 shadow-lg shadow-blue-950/20">
@@ -155,7 +154,7 @@ const TeacherHomePage = () => {
               </div>
         </div>
 
-        <NewYearWish className="mx-2 mt-4 min-h-56" />
+        <MakarSankrantiWish className="mx-2 mt-4" />
         <div className="px-2 pt-4">
           <TeacherAttendanceSummary compact />
         </div>
@@ -295,7 +294,14 @@ const TeacherHomePage = () => {
       {/* ════════════════════════════════
               DESKTOP  (>= md)
       ════════════════════════════════ */}
-      <div className="hidden md:block min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50">
+      <div className="hidden md:block min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50 relative overflow-hidden">
+        <div aria-hidden="true" className="home-kite-layer">
+          <span className="home-flying-kite home-kite-a"><span /></span>
+          <span className="home-flying-kite home-kite-b"><span /></span>
+          <span className="home-flying-kite home-kite-c"><span /></span>
+          <span className="home-flying-kite home-kite-d"><span /></span>
+          <span className="home-flying-kite home-kite-e"><span /></span>
+        </div>
         <div className="mx-auto max-w-[1800px] px-4 pb-16 pt-24 sm:px-6 xl:px-8">
           <div className="min-w-0 py-1">
 
@@ -347,7 +353,7 @@ const TeacherHomePage = () => {
             </div>
           </section>
 
-          <NewYearWish className="mb-2 h-40" />
+          <MakarSankrantiWish className="mb-7" />
 
           <div className="mb-7 grid grid-cols-1 gap-4 lg:grid-cols-2">
             <DevotionalBanner className="h-full" />

@@ -13,6 +13,10 @@ const TeacherAttendenceSchema = new mongoose.Schema(
             required: true,
             index: true
         },
+        image: {
+            id: String,
+            url: String,
+        },
         status: {
             type: String,
             enum: ["present", "absent", "late"],

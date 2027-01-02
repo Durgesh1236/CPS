@@ -71,7 +71,7 @@ router.get('/get-student-attendance', isAuth, getstudentAttendence);
 router.post('/student-attendance', isAuth, studentAttendence);
 router.get('/teacher-attendance', isAuth, getTeacherAttendance);
 router.post('/teacher-attendance', isAuth, teacherAttendance);
-router.post('/teacher-attendance/scan', isAuth, scanTeacherAttendance);
+router.post('/teacher-attendance/scan', isAuth, uploadFile, scanTeacherAttendance);
 router.delete('/question-paper/:id', isAuth, deleteQuestionPaper);
 router.get('/question-paper/:id/pdf', isAuth, getQuestionPaperPdf);
 router.get('/get-question-papers', isAuth, getQuestionPapers);

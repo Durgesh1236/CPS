@@ -20,11 +20,47 @@ const TeacherAttendence = () => {
   const [attendance, setAttendance] = useState({});
   const [showQR, setShowQR] = useState(false);
   const [showScanner, setShowScanner] = useState(false);
+  const [showSelfie, setShowSelfie] = useState(false);
+  const [selfieCameraKey, setSelfieCameraKey] = useState(0);
+  const [selfiePreview, setSelfiePreview] = useState("");
+  const [selfieFile, setSelfieFile] = useState(null);
+  const [cameraError, setCameraError] = useState("");
   const [scanError, setScanError] = useState("");
   const [scanSuccess, setScanSuccess] = useState("");
   const scannerRef = useRef(null);
+  const selfieVideoRef = useRef(null);
+  const selfieStreamRef = useRef(null);
   const scanLockedRef = useRef(false);
   const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    if (!showSelfie) return undefined;
+
+    let cancelled = false;
+    setCameraError("");
+
+    navigator.mediaDevices?.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false,
+    }).then((stream) => {
+      if (cancelled) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      selfieStreamRef.current = stream;
+      if (selfieVideoRef.current) {
+        selfieVideoRef.current.srcObject = stream;
+      }
+    }).catch((error) => {
+      setCameraError(error.message || "Front camera access could not be started");
+    });
+
+    return () => {
+      cancelled = true;
+      selfieStreamRef.current?.getTracks().forEach((track) => track.stop());
+      selfieStreamRef.current = null;
+    };
+  }, [showSelfie, selfieCameraKey]);
 
   useEffect(() => {
     if (!showScanner) return undefined;
@@ -48,7 +84,11 @@ const TeacherAttendence = () => {
             throw new Error("Scan the attendance QR generated for today.");
           }
 
-          const data = await scanTeacherAttendance(payload.date);
+          if (!selfieFile) {
+            throw new Error("Take your selfie before scanning the attendance QR.");
+          }
+
+          const data = await scanTeacherAttendance(payload.date, selfieFile);
           setAttendance((previous) => ({ ...previous, [user?._id]: "present" }));
           setScanSuccess(data.message || "Attendance marked present.");
           toast.success("Your attendance is marked present");
@@ -74,7 +114,7 @@ const TeacherAttendence = () => {
       }
       scannerRef.current = null;
     };
-  }, [showScanner, today, scanTeacherAttendance, user?._id]);
+  }, [showScanner, today, scanTeacherAttendance, user?._id, selfieFile]);
 
   const handleStatusChange = (teacherId, status) => {
     setAttendance((prev) => ({
@@ -119,9 +159,62 @@ const TeacherAttendence = () => {
     setShowQR(true);
   };
 
-  const handleOpenScanner = () => {
-    setShowScanner(true);
-    setShowQR(false);
+  const handleOpenSelfie = () => {
+    setSelfiePreview("");
+    setSelfieFile(null);
+    setScanSuccess("");
+    setScanError("");
+    setShowScanner(false);
+    setShowSelfie(true);
+  };
+
+  const stopSelfieCamera = () => {
+    selfieStreamRef.current?.getTracks().forEach((track) => track.stop());
+    selfieStreamRef.current = null;
+  };
+
+  const handleCaptureSelfie = () => {
+    const video = selfieVideoRef.current;
+    if (!video?.videoWidth || !video?.videoHeight) {
+      setCameraError("Camera is still starting. Please try again.");
+      return;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const context = canvas.getContext("2d");
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        setCameraError("Unable to capture selfie. Please try again.");
+        return;
+      }
+      const file = new File([blob], `teacher-selfie-${today}.jpg`, { type: "image/jpeg" });
+      setSelfieFile(file);
+      setSelfiePreview(URL.createObjectURL(blob));
+      stopSelfieCamera();
+      setShowSelfie(false);
+      setShowScanner(true);
+      setShowQR(false);
+    }, "image/jpeg", 0.9);
+  };
+
+  const handleRetakeSelfie = () => {
+    if (selfiePreview) URL.revokeObjectURL(selfiePreview);
+    setSelfiePreview("");
+    setSelfieFile(null);
+    setCameraError("");
+    setSelfieCameraKey((previous) => previous + 1);
+  };
+
+  const handleCloseSelfie = () => {
+    stopSelfieCamera();
+    if (selfiePreview) URL.revokeObjectURL(selfiePreview);
+    setSelfiePreview("");
+    setSelfieFile(null);
+    setShowSelfie(false);
   };
 
   const handleCloseQR = () => {
@@ -130,8 +223,8 @@ const TeacherAttendence = () => {
 
   return (
     <TeacherLayout>
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-2 md:p-4">
-        <div className="w-full mx-auto">
+      <div className="h-full bg-gradient-to-br from-blue-50 to-indigo-100 p-2 md:p-4">
+        <div className="w-full mt-16 md:mt-0 lg:mt-0 mx-auto">
           <div className="bg-white mt-14 rounded-3xl shadow-xl p-6 mb-4">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-800">
               Teacher Attendance
@@ -147,11 +240,62 @@ const TeacherAttendence = () => {
                 Attendance QR
               </h2>
 
-              {!isAdmin && (showScanner ? (
+              {!isAdmin && (showSelfie ? (
                 <div className="w-full max-w-sm">
+                  <h3 className="mb-3 text-center text-sm font-bold text-slate-700">Step 1: Take a selfie</h3>
+                  {selfiePreview ? (
+                    <img
+                      src={selfiePreview}
+                      alt="Captured attendance selfie"
+                      className="aspect-[4/3] w-full rounded-2xl object-cover"
+                    />
+                  ) : (
+                    <video
+                      ref={selfieVideoRef}
+                      autoPlay
+                      playsInline
+                      muted
+                      className="aspect-[4/3] w-full rounded-2xl object-cover"
+                    />
+                  )}
+                  {cameraError && (
+                    <p role="alert" className="mt-3 rounded-xl bg-red-100 p-3 text-center text-sm font-semibold text-red-700">
+                      {cameraError}
+                    </p>
+                  )}
+                  <div className="mt-4 flex gap-3">
+                    {selfiePreview ? (
+                      <button
+                        type="button"
+                        onClick={handleRetakeSelfie}
+                        className="w-full rounded-xl border border-slate-300 px-4 py-3 font-semibold text-slate-700"
+                      >
+                        Retake selfie
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleCaptureSelfie}
+                        className="w-full rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white"
+                      >
+                        Capture selfie
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCloseSelfie}
+                    className="mt-3 w-full text-sm font-semibold text-slate-500"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              ) : showScanner ? (
+                <div className="w-full max-w-sm">
+                  <h3 className="mb-3 text-center text-sm font-bold text-slate-700">Step 2: Scan QR</h3>
                   <div id="teacher-attendance-reader" className="overflow-hidden rounded-2xl" />
                   <p className="mt-4 text-center text-sm text-gray-600">
-                    Scan the attendance QR displayed by your administrator.
+                    Back camera active — scan the attendance QR displayed by your administrator.
                   </p>
                   {scanSuccess && (
                     <p className="mt-3 rounded-xl bg-green-100 p-3 text-center text-sm font-semibold text-green-700">
@@ -174,12 +318,12 @@ const TeacherAttendence = () => {
               ) : (
                 <button
                   type="button"
-                  onClick={handleOpenScanner}
+                  onClick={handleOpenSelfie}
                   className="mb-5 rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-emerald-700"
                 >
-                  Scan QR to mark present
+                  Take attendance
                 </button>
-                ))}
+              ))}
 
               {isAdmin && (showQR ? (
                 <>

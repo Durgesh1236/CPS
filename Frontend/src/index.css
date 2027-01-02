@@ -74,88 +74,143 @@
 	50% { transform: scale(1.045); }
 }
 
-.new-year-wish {
+.makar-sankranti-wish {
 	isolation: isolate;
 }
-.new-year-art {
+.makar-sun {
+	animation: makar-sun-rise 5s ease-in-out infinite;
+}
+.makar-cloud {
+	animation: makar-cloud-drift 9s ease-in-out infinite;
+}
+.makar-cloud-delayed {
+	animation-delay: -4s;
+}
+.makar-kite {
 	position: absolute;
-	inset: 0;
-	z-index: 0;
-	height: 100%;
-	width: 100%;
-	object-fit: cover;
-	object-position: center;
+	display: block;
+	width: 44px;
+	height: 44px;
 }
-.new-year-art-overlay {
-	background: linear-gradient(90deg, rgba(6, 20, 61, 0.88) 0%, rgba(6, 20, 61, 0.58) 52%, rgba(6, 20, 61, 0.12) 100%);
-}
-@media (max-width: 767px) {
-	.new-year-art {
-		object-position: center 58%;
-	}
-	.new-year-art-overlay {
-		background: linear-gradient(180deg, rgba(6, 20, 61, 0.02) 8%, rgba(6, 20, 61, 0.08) 36%, rgba(6, 20, 61, 0.94) 100%);
-	}
-	.new-year-copy {
-		text-shadow: 0 2px 12px rgba(6, 20, 61, 0.65);
-	}
-}
-.new-year-title {
-	animation: new-year-title-enter 0.9s cubic-bezier(0.2, 0.85, 0.25, 1) both;
-}
-.new-year-badge {
-	animation: new-year-badge-float 3.2s ease-in-out infinite;
-}
-.new-year-glow {
-	animation: new-year-glow-pulse 4s ease-in-out infinite;
-}
-.new-year-glow-delayed {
-	animation: new-year-glow-pulse 5s ease-in-out 1s infinite;
-}
-.new-year-stars {
-	opacity: 0.7;
-	background-image:
-		radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1px, transparent 1.5px),
-		radial-gradient(circle, rgba(165, 243, 252, 0.85) 0 1px, transparent 1.5px);
-	background-size: 56px 56px, 83px 83px;
-	background-position: 12px 8px, 30px 22px;
-	animation: new-year-stars-twinkle 3.5s ease-in-out infinite;
-}
-.new-year-confetti {
+.makar-kite-body {
 	position: absolute;
-	top: -12%;
-	width: 7px;
-	height: 14px;
-	border-radius: 2px;
-	animation: new-year-confetti-fall linear infinite;
+	left: 50%;
+	top: 0;
+	width: 34px;
+	height: 34px;
+	transform: translateX(-50%) rotate(45deg);
+	border: 2px solid rgba(255, 255, 255, 0.75);
+	border-radius: 4px;
+	background: linear-gradient(135deg, #fde047 0 48%, #ef4444 48% 68%, #38bdf8 68%);
+	box-shadow: 0 8px 18px rgba(15, 23, 42, 0.25);
 }
-.new-year-confetti-1 { background: #fde68a; }
-.new-year-confetti-2 { background: #67e8f9; }
-.new-year-confetti-3 { background: #f9a8d4; }
-.new-year-confetti-4 { background: #86efac; }
-.new-year-confetti-5 { background: #c4b5fd; }
-.new-year-confetti-6 { background: #fb923c; }
+.makar-kite-thread {
+	position: absolute;
+	left: 50%;
+	top: 32px;
+	width: 1px;
+	height: 58px;
+	transform-origin: top;
+	transform: rotate(12deg);
+	background: linear-gradient(to bottom, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+}
+.makar-kite-one {
+	right: 24%;
+	top: 10%;
+	animation: makar-kite-one 7s ease-in-out infinite;
+}
+.makar-kite-two {
+	right: 8%;
+	top: 38%;
+	transform: scale(0.72);
+	animation: makar-kite-two 8.5s ease-in-out infinite;
+}
+.makar-kite-three {
+	left: 58%;
+	bottom: 2%;
+	transform: scale(0.55);
+	animation: makar-kite-three 6.5s ease-in-out infinite;
+}
+@keyframes makar-sun-rise {
+	0%, 100% { opacity: 0.88; transform: translateY(4px) scale(0.96); }
+	50% { opacity: 1; transform: translateY(-5px) scale(1.04); }
+}
+@keyframes makar-cloud-drift {
+	0%, 100% { transform: translateX(-12px); opacity: 0.55; }
+	50% { transform: translateX(28px); opacity: 0.9; }
+}
+@keyframes makar-kite-one {
+	0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+	50% { transform: translate(20px, -18px) rotate(7deg); }
+}
+@keyframes makar-kite-two {
+	0%, 100% { transform: scale(0.72) translate(0, 0) rotate(4deg); }
+	50% { transform: scale(0.72) translate(-24px, -14px) rotate(-8deg); }
+}
+@keyframes makar-kite-three {
+	0%, 100% { transform: scale(0.55) translate(0, 0) rotate(-8deg); }
+	50% { transform: scale(0.55) translate(16px, -20px) rotate(8deg); }
+}
+@media (max-width: 639px) {
+	.makar-kite-one { right: 18%; top: 8%; transform: scale(0.78); }
+	.makar-kite-two { right: 2%; top: 45%; }
+	.makar-kite-three { display: none; }
+}
 
-@keyframes new-year-title-enter {
-	from { opacity: 0; transform: translateY(18px) scale(0.96); }
-	to { opacity: 1; transform: translateY(0) scale(1); }
+.home-kite-layer {
+	position: fixed;
+	inset: 0;
+	z-index: 30;
+	overflow: hidden;
+	pointer-events: none;
 }
-@keyframes new-year-badge-float {
-	0%, 100% { transform: translateY(0) rotate(-2deg); }
-	50% { transform: translateY(-8px) rotate(3deg); }
+.home-flying-kite {
+	position: absolute;
+	left: -70px;
+	display: block;
+	width: 32px;
+	height: 32px;
+	opacity: 0.72;
+	filter: drop-shadow(0 5px 5px rgba(15, 23, 42, 0.18));
+	animation: home-kite-fly 14s linear infinite;
 }
-@keyframes new-year-glow-pulse {
-	0%, 100% { opacity: 0.45; transform: scale(0.92); }
-	50% { opacity: 0.9; transform: scale(1.08); }
+.home-flying-kite > span {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 30px;
+	height: 30px;
+	transform: rotate(45deg);
+	border: 2px solid rgba(255, 255, 255, 0.9);
+	border-radius: 3px;
+	background: linear-gradient(135deg, #fde047 0 48%, #ef4444 48% 68%, #38bdf8 68%);
 }
-@keyframes new-year-stars-twinkle {
-	0%, 100% { opacity: 0.35; }
-	50% { opacity: 0.85; }
+.home-flying-kite > span::after {
+	content: "";
+	position: absolute;
+	left: 13px;
+	top: 26px;
+	width: 1px;
+	height: 56px;
+	transform: rotate(14deg);
+	transform-origin: top;
+	background: linear-gradient(to bottom, rgba(248, 250, 252, 0.8), transparent);
 }
-@keyframes new-year-confetti-fall {
-	0% { transform: translateY(-10%) rotate(0deg); opacity: 0; }
-	12% { opacity: 1; }
-	100% { transform: translateY(520%) rotate(540deg); opacity: 0; }
+.home-kite-a { top: 18%; animation-duration: 16s; animation-delay: -3s; }
+.home-kite-b { top: 38%; animation-duration: 19s; animation-delay: -11s; }
+.home-kite-b > span { background: linear-gradient(135deg, #a78bfa 0 48%, #f472b6 48% 68%, #facc15 68%); }
+.home-kite-c { top: 58%; animation-duration: 13s; animation-delay: -7s; transform: scale(0.75); }
+.home-kite-c > span { background: linear-gradient(135deg, #34d399 0 48%, #fb923c 48% 68%, #60a5fa 68%); }
+.home-kite-d { top: 78%; animation-duration: 21s; animation-delay: -15s; transform: scale(0.6); }
+.home-kite-d > span { background: linear-gradient(135deg, #fef3c7 0 48%, #ec4899 48% 68%, #22d3ee 68%); }
+.home-kite-e { top: 28%; animation-duration: 24s; animation-delay: -18s; transform: scale(0.85); }
+.home-kite-e > span { background: linear-gradient(135deg, #fb7185 0 48%, #facc15 48% 68%, #818cf8 68%); }
+@keyframes home-kite-fly {
+	0% { left: -70px; transform: translateY(25px) rotate(-8deg); }
+	25% { transform: translateY(-28px) rotate(8deg); }
+	50% { transform: translateY(18px) rotate(-5deg); }
+	75% { transform: translateY(-32px) rotate(10deg); }
+	100% { left: calc(100% + 70px); transform: translateY(12px) rotate(-6deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -163,12 +218,12 @@
 	.festival-water-line,
 	.devotional-card,
 	.devotional-photo,
-	.new-year-title,
-	.new-year-badge,
-	.new-year-glow,
-	.new-year-glow-delayed,
-	.new-year-stars,
+	.makar-sun,
+	.makar-cloud,
+	.makar-kite,
+	.home-flying-kite,
 	.devotional-card {
+		animation: none;
 		transition: none;
 	}
 }

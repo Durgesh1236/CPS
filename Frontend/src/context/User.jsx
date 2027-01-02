@@ -823,10 +823,13 @@ export const UserProvider = ({ children }) => {
         }
     }
 
-    async function scanTeacherAttendance(date) {
+    async function scanTeacherAttendance(date, selfieFile) {
         setLoading(true);
         try {
-            const { data } = await axios.post('/api/user/teacher-attendance/scan', { date });
+            const formData = new FormData();
+            formData.append('date', date);
+            if (selfieFile) formData.append('file', selfieFile);
+            const { data } = await axios.post('/api/user/teacher-attendance/scan', formData);
             return data;
         } catch (error) {
             toast.error(error.response?.data?.message || 'Unable to mark attendance');

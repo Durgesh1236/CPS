@@ -674,12 +674,29 @@ export const scanTeacherAttendance = TryCatch(async(req, res) => {
             message: "date is required"
         });
     }
+    if (!req.file) {
+        return res.status(400).json({
+            success: false,
+            message: "A selfie is required to submit teacher attendance"
+        });
+    }
 
     const attendanceDate = new Date(date);
     if (Number.isNaN(attendanceDate.getTime())) {
         return res.status(400).json({ success: false, message: "Invalid attendance date" });
     }
     attendanceDate.setUTCHours(0, 0, 0, 0);
+
+    const compressedImage = await sharp(req.file.buffer)
+        .resize({ width: 900, height: 900, fit: "inside", withoutEnlargement: true })
+        .jpeg({ quality: 82 })
+        .toBuffer();
+    const fileUrl = getDataurl({ ...req.file, buffer: compressedImage });
+    const cloud = await cloudinary.v2.uploader.upload(fileUrl.content, {
+        folder: "teacher-attendance-selfies",
+        quality: "auto",
+    });
+    const selfieImage = { id: cloud.public_id, url: cloud.secure_url };
 
     let teacherRecord = await TeacherAttendance.findOne({
         teacherId: req.user._id,
@@ -691,6 +708,7 @@ export const scanTeacherAttendance = TryCatch(async(req, res) => {
             teacherId: req.user._id,
             date: attendanceDate,
             status: "present",
+            image: selfieImage,
             markedAt: new Date()
         });
         return res.status(201).json({
@@ -701,6 +719,10 @@ export const scanTeacherAttendance = TryCatch(async(req, res) => {
     }
 
     teacherRecord.status = "present";
+    if (teacherRecord.image?.id) {
+        await cloudinary.v2.uploader.destroy(teacherRecord.image.id);
+    }
+    teacherRecord.image = selfieImage;
     teacherRecord.markedAt = new Date();
     await teacherRecord.save();
 
